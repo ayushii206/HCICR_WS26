@@ -1,0 +1,19 @@
+{
+  "description": "One visit that exercises every behaviour: abuse filter, unclear answer, recommendation, short and long face loss, engagement adaptation, alternative exhibit, farewell.",
+  "arrive_at": 1.5,
+  "replies": [
+    {"state": "ASK_INTEREST", "say": "Whatever, you stupid robot."},
+    {"state": "ASK_INTEREST", "say": "Sorry. I am interested in technology."},
+    {"state": "ASK_DETAIL", "say": "Hmm, what do you mean?"},
+    {"state": "ASK_DETAIL", "say": "A detailed one, please."},
+    {"state": "ASK_TIME", "say": "About thirty minutes."},
+    {"state": "ENGAGE", "say": "Yes, I think it does."},
+    {"state": "ENGAGE", "say": null},
+    {"state": "OFFER", "say": "Yes please.", "gaze": "toward"}
+  ],
+  "cues": [
+    {"segment": 1, "after": 2.0, "lose_face": 1.2},
+    {"segment": 2, "after": 0.3, "gaze": "away"},
+    {"segment": 4, "after": 1.0, "lose_face": 6.5}
+  ]
+}

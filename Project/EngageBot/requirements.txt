@@ -1,0 +1,8 @@
+# PyBullet comes from conda-forge (see setup_env.ps1 / environment.yml)
+numpy<2
+pyagrum==1.7.1
+mediapipe==0.10.21
+pillow
+imageio-ffmpeg
+pywin32; sys_platform == "win32"
+pytest

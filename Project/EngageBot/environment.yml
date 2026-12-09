@@ -1,0 +1,12 @@
+# macOS / Linux teammates:  conda env create -f environment.yml
+#                           conda activate engagebot && pip install --no-deps qibullet==1.4.6
+name: engagebot
+channels:
+  - conda-forge
+dependencies:
+  - python=3.9
+  - pybullet
+  - numpy<2
+  - pip
+  - pip:
+      - -r requirements.txt

@@ -1,0 +1,88 @@
+% Section 7 of the EngageBot proposal (Checkpoint 2). build.py appends the
+% compiled pages to the submitted proposal.
+\documentclass[11pt]{article}
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage{xcolor,tikz,graphicx,booktabs,array,parskip}
+\usetikzlibrary{arrows.meta}
+\setcounter{page}{5}
+\setcounter{section}{6}
+\setcounter{figure}{2}
+\begin{document}
+
+\section{Software Architecture (Checkpoint 2)}
+
+EngageBot follows a layered sense--decide--act architecture. Information flows
+from the sensors through input processing to a central decision making layer, and
+from there through behaviour generation to the actuators. A shared knowledge and
+memory store supports all layers, and one short reactive path bypasses decision
+making. Figure~3 is a preliminary sketch; solid boxes exist in the current
+prototype and dashed boxes are planned.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\input{architecture_figure}}
+\caption{EngageBot software architecture. Colours mark the role of each component.}
+\end{figure}
+
+\newpage
+\subsection{Components}
+
+\textbf{Input processing.} MediaPipe Face Mesh finds the visitor's face and
+estimates head orientation, which stands in for gaze. A stability filter accepts a
+visitor only after 0.6\,s of continuous detection, ignores dropouts shorter than
+2.5\,s, pauses the interaction after that, and resets the session after 12\,s.
+Typed replies are length limited, checked for abusive language (whole words only)
+and parsed into interests, preferences and yes/no intents.
+
+\textbf{Decision making.} The interaction controller is a state machine:
+\emph{idle, greet, ask interest, ask detail, ask time, recommend, explain, engage,
+offer, wrap up, farewell, done}. It handles the interruptions (face loss, abusive
+language, wish to leave) in one place, whatever the current state. Two Bayesian
+networks (pyAgrum) supply the uncertain judgements. Network~A returns a
+probability for each exhibit; the second most probable one is kept as the
+alternative. Network~B is queried between explanation segments with the share of
+time the visitor faced the robot (as soft evidence), whether the last question was
+answered, and the interaction duration. Its most probable behaviour, \emph{continue},
+\emph{ask question} or \emph{shorten}, selects the next step. Variables without
+evidence are marginalised, so a missing answer never blocks the interaction. All
+arcs are directed from the inputs towards the recommendation and behaviour nodes.
+
+\textbf{Behaviour generation.} The controller chooses an utterance and a gesture
+label. The realiser synthesises the speech first, so that it knows its duration,
+starts speech and gesture together, repeats beat gestures while the robot is
+talking, and returns to the rest pose. The reactive path turns Pepper's head
+towards the detected face continuously, independent of the dialogue state.
+
+\textbf{Knowledge and memory.} Visitor preferences (user model), the dialogue
+history, the exhibit texts, the probability tables and the gesture keyframes are
+kept separate from the control logic, so each can be changed on its own.
+
+\subsection{Implementation Status}
+
+\begin{center}
+\begin{tabular}{@{}p{0.34\textwidth}p{0.62\textwidth}@{}}
+\toprule
+\textbf{In the prototype} & Simulated Pepper with gestures and speech, both Bayesian
+networks, controller and dialogue, abuse filter, face stability filter, webcam face
+and head orientation module, scripted visitor for repeatable runs, video recorder \\
+\addlinespace
+\textbf{Next steps} & Test and tune the webcam mode with real visitors, speech
+recognition, saved interaction logs, fixed script baseline for the comparison, and
+revision of the assumed probabilities from test results \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Screen Recording}
+
+The recording shows one complete visit in the simulator. The visitor's actions are
+\emph{scripted} (no camera is used), which makes the run repeatable; the
+controller, networks, speech and robot motion are the ones used in live operation.
+It shows, in order: face detection and greeting with a wave; an abusive remark and
+the polite warning; an unclear answer and the repeated question; a recommendation
+from Network~A; a brief face dropout that is ignored; the visitor looking away,
+answered first by a question and then, without a reply, by a shorter explanation
+and an alternative exhibit; a longer face loss with pause and resume; and the
+farewell.
+
+\end{document}

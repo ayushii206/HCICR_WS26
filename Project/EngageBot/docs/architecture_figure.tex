@@ -1,0 +1,107 @@
+% EngageBot software architecture.
+% Colour code: edit these five lines to match another scheme.
+\definecolor{hw}{HTML}{D9D9D9}        % sensors and actuators
+\definecolor{perc}{HTML}{BDD7EE}      % input processing (perception)
+\definecolor{cog}{HTML}{FFD58A}       % decision making (cognition)
+\definecolor{act}{HTML}{C6E5B3}       % behaviour generation (output processing)
+\definecolor{know}{HTML}{DCCBEE}      % knowledge and memory
+
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\sffamily\scriptsize,
+  box/.style={draw=black!65, rounded corners=2pt, align=center, minimum width=2.9cm,
+              minimum height=0.95cm, inner sep=2pt},
+  hwbox/.style={box, fill=hw}, pbox/.style={box, fill=perc}, cbox/.style={box, fill=cog},
+  abox/.style={box, fill=act}, kbox/.style={box, fill=know, minimum width=2.7cm},
+  planned/.style={dashed},
+  flow/.style={-{Stealth[length=2mm]}, thick, draw=black!70},
+  both/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick, draw=black!70},
+  reactive/.style={-{Stealth[length=2mm]}, very thick, draw=red!75!black},
+  band/.style={font=\sffamily\bfseries\scriptsize, text=black!55, rotate=90},
+]
+% layer bands
+\foreach \top/\bottom/\name in {0.75/-0.75/Sensors, -1.15/-4.35/Input processing,
+    -4.75/-6.75/Decision making, -7.15/-10.15/Behaviour generation, -10.55/-12.05/Actuators}{
+  \fill[black!4, rounded corners=3pt] (-0.15,\top) rectangle (11.6,\bottom);
+  \node[band] at (0.15,{(\top+\bottom)/2}) {\name};
+}
+
+% sensors
+\node[hwbox] (cam) at (2.2,0) {Webcam};
+\node[hwbox, planned] (mic) at (6.0,0) {Microphone};
+\node[hwbox] (kbd) at (9.8,0) {Keyboard\\(typed replies)};
+
+% input processing
+\node[pbox] (face) at (2.2,-2.0) {Face detection and\\head orientation\\(MediaPipe Face Mesh)};
+\node[pbox, planned] (asr) at (6.0,-2.0) {Speech\\recognition};
+\node[pbox] (valid) at (9.8,-2.0) {Input validation and\\abusive-language\\filter};
+\node[pbox] (stab) at (2.2,-3.65) {Face stability filter\\and gaze window};
+\node[pbox] (parse) at (9.8,-3.65) {Intent and\\preference parser};
+
+% decision making
+\node[cbox] (netb) at (2.2,-5.75) {Bayesian network B\\engagement and\\adaptive behaviour};
+\node[cbox, very thick, minimum height=1.3cm] (ctrl) at (6.0,-5.75)
+  {\textbf{Interaction controller}\\state machine and\\dialogue manager};
+\node[cbox] (neta) at (9.8,-5.75) {Bayesian network A\\exhibit\\recommendation};
+
+% behaviour generation
+\node[abox] (head) at (2.2,-8.9) {Reactive head\\tracking};
+\node[abox] (plan) at (6.0,-8.05) {Behaviour planner\\utterance and gesture};
+\node[abox] (real) at (6.0,-9.55) {Behaviour realiser\\speech--gesture sync};
+\node[abox] (tts) at (9.8,-8.9) {Text-to-speech\\(Windows SAPI)};
+
+% actuators
+\node[hwbox] (pepper) at (2.9,-11.3) {Pepper head, arms, hip\\(qiBullet)};
+\node[hwbox] (spk) at (9.8,-11.3) {Speaker};
+\node[hwbox] (screen) at (6.35,-11.3) {Screen dashboard};
+
+% knowledge and memory
+\fill[know!35, rounded corners=3pt] (12.0,-1.15) rectangle (15.2,-10.15);
+\node[font=\sffamily\bfseries\scriptsize, text=black!55] at (13.6,-1.5) {Knowledge and memory};
+\node[kbox] (user) at (13.6,-2.5) {User model\\interest, time, detail};
+\node[kbox] (hist) at (13.6,-3.9) {Dialogue context\\and history};
+\node[kbox] (cpt) at (13.6,-5.75) {Conditional probability\\tables (A and B)};
+\node[kbox] (kb) at (13.6,-7.4) {Exhibit\\knowledge base};
+\node[kbox] (gest) at (13.6,-9.0) {Gesture library};
+
+% data flow
+\draw[flow] (cam) -- (face);
+\draw[flow, dashed] (mic) -- (asr);
+\draw[flow] (kbd) -- (valid);
+\draw[flow, dashed] (asr) -- (valid);
+\draw[flow] (face) -- (stab);
+\draw[flow] (valid) -- (parse);
+\draw[flow] (stab) -- node[left, align=right]{gaze} (netb);
+\draw[flow] (stab.east) -| node[pos=0.25, above]{presence} ([xshift=-7mm]ctrl.north);
+\draw[flow] (parse.west) -| node[pos=0.25, above]{intent} ([xshift=7mm]ctrl.north);
+\draw[both] (ctrl) -- (netb);
+\draw[both] (ctrl) -- (neta);
+\draw[flow] (ctrl) -- node[right]{what to say and do} (plan);
+\draw[flow] (plan) -- (real);
+\draw[flow] (real.east) -- ++(0.5,0) |- (tts.west);
+\draw[flow] (tts) -- (spk);
+\draw[flow] ([xshift=-9mm]real.south) |- ([yshift=2.5mm]pepper.north) -- ([yshift=0mm]pepper.north);
+\draw[flow] (real.south) -- (screen.north -| real.south);
+% reactive path bypasses decision making
+\draw[reactive] (face.west) -- ++(-0.28,0) |- (head.west);
+\draw[reactive] (head.south) -- (head.south |- pepper.north);
+% knowledge access
+\draw[both] (11.6,-5.0) -- (12.0,-5.0);
+\draw[both] (neta.east) -- (cpt.west);
+\draw[flow] (12.0,-7.4) -- (11.6,-7.4);
+\draw[flow] (12.0,-9.55) -- (11.6,-9.55);
+
+% legend
+\begin{scope}[yshift=-12.65cm]
+  \foreach \x/\c/\t in {0/hw/Sensors and actuators, 3.6/perc/Input processing,
+      6.5/cog/Decision making, 9.35/act/Behaviour generation, 12.75/know/Knowledge and memory}{
+    \filldraw[fill=\c, draw=black!65] (\x,0) rectangle ++(0.42,0.3);
+    \node[anchor=west] at (\x+0.48,0.15) {\t};
+  }
+  \draw[flow] (0,-0.5) -- ++(0.7,0) node[right]{data flow};
+  \draw[reactive] (3.35,-0.5) -- ++(0.7,0) node[right, text=black]{reactive path};
+  \draw[draw=black!65, rounded corners=1pt] (6.3,-0.65) rectangle ++(0.7,0.3);
+  \node[anchor=west] at (7.1,-0.5) {in the prototype};
+  \draw[draw=black!65, dashed, rounded corners=1pt] (10.1,-0.65) rectangle ++(0.7,0.3);
+  \node[anchor=west] at (10.9,-0.5) {planned};
+\end{scope}
+\end{tikzpicture}
