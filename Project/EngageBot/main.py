@@ -1,6 +1,7 @@
 """EngageBot: Main application entry point."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import select
 import sys
 import time
@@ -28,9 +29,10 @@ class VisitorPerception:
     MIN_OBSERVATION_TIME = 3.0
     LONG_INTERACTION_THRESHOLD = 60.0
 
-    def __init__(self, behavior):
+    def __init__(self, behavior, speech_input=None):
         self.detector = FaceDetector()
         self.behavior = behavior
+        self.speech_input = speech_input
 
     @staticmethod
     def open_camera():
@@ -136,6 +138,9 @@ class VisitorPerception:
         total_frames = 0
         response = None
         response_received = False
+        speech_executor = None
+        speech_future = None
+        keyboard_enabled = self.speech_input is None
 
         print("\n[Perception] Observing engagement cues.")
 
@@ -151,21 +156,56 @@ class VisitorPerception:
                 frame,
                 self.detector.primary_face(frame),
                 ["EngageBot - Engagement Observation",
-                 "Respond in Terminal"]
+                 "Speak when listening starts"
+                 if self.speech_input is not None
+                 else "Respond in Terminal"]
             )
 
             cv2.waitKey(1)
 
-            print("Click Terminal and press Enter after typing.")
             print(f"Response window: {self.RESPONSE_TIMEOUT:.0f} seconds.")
-            print("Visitor: ", end="", flush=True)
 
             started = time.monotonic()
+
+            if self.speech_input is not None:
+                print("[Perception] Speech response mode.")
+                speech_executor = ThreadPoolExecutor(max_workers=1)
+                speech_future = speech_executor.submit(
+                    self.speech_input.listen
+                )
+            else:
+                print("Click Terminal and press Enter after typing.")
+                print("Visitor: ", end="", flush=True)
 
             while True:
                 elapsed = time.monotonic() - started
 
-                if not response_received:
+                if (
+                    not response_received
+                    and speech_future is not None
+                    and speech_future.done()
+                ):
+                    try:
+                        response = speech_future.result()
+                    except Exception as exc:
+                        print(f"[Speech] Recognition unavailable: {exc}")
+                        response = None
+
+                    speech_future = None
+
+                    if response:
+                        response_received = True
+                        print(
+                            f"[Perception] Spoken response captured "
+                            f"after {elapsed:.1f}s: {response!r}",
+                            flush=True
+                        )
+                    else:
+                        keyboard_enabled = True
+                        print("[Speech] Switching to keyboard fallback.")
+                        print("Visitor: ", end="", flush=True)
+
+                if not response_received and keyboard_enabled:
                     ready, _, _ = select.select(
                         [sys.stdin], [], [], 0
                     )
@@ -221,6 +261,12 @@ class VisitorPerception:
             camera.release()
             cv2.destroyAllWindows()
             cv2.waitKey(1)
+
+            if speech_executor is not None:
+                speech_executor.shutdown(
+                    wait=True,
+                    cancel_futures=True
+                )
 
         frontal_ratio = (
             frontal_frames / total_frames
@@ -307,6 +353,12 @@ def main():
         help="Use controlled engagement evidence for demonstration."
     )
 
+    parser.add_argument(
+        "--speech",
+        action="store_true",
+        help="Enable offline speech input with keyboard fallback."
+    )
+
     args = parser.parse_args()
 
     print("=" * 60)
@@ -315,13 +367,33 @@ def main():
     print("Every visitor, a unique experience.")
     print("=" * 60)
 
+    speech_input = None
+
+    if args.speech:
+        try:
+            from speech_input import SpeechInput
+            speech_input = SpeechInput()
+        except Exception as exc:
+            print(f"[Speech] Initialization failed: {exc}")
+            print("[Speech] Continuing in keyboard mode.")
+
+    print(
+        "[EngageBot] Input mode:",
+        "Speech + keyboard fallback"
+        if speech_input is not None
+        else "Keyboard"
+    )
+
     robot = PepperRobot()
 
     try:
         robot.start()
 
         behavior = MultimodalBehavior(robot)
-        perception = VisitorPerception(behavior)
+        perception = VisitorPerception(
+            behavior,
+            speech_input=speech_input
+        )
 
         observer = (
             controlled_engagement(args.engagement_demo)
@@ -332,7 +404,12 @@ def main():
         controller = InteractionController(
             behavior=behavior,
             wait_for_visitor=perception.wait_for_visitor,
-            observe_engagement=observer
+            observe_engagement=observer,
+            read=(
+                speech_input.read
+                if speech_input is not None
+                else input
+            )
         )
 
         result = controller.run()
@@ -346,11 +423,17 @@ def main():
                 print(f"{key:22s}: {value}")
 
             print(f"Recommended exhibit   : {result['exhibit']}")
+            print("Selected topic         :", result["topic"])
+            print("Topic status           :", result["topic_status"])
+            print("Interaction outcome    :", result["outcome"])
             print(f"Estimated engagement  : {result['engagement']}")
             print(f"Adaptive behavior     : {result['behavior']}")
             print(f"Final state           : {controller.state}")
 
-            print("\nINTERACTION COMPLETED SUCCESSFULLY")
+            if result["outcome"] == "declined":
+                print("INTERACTION ENDED POLITELY")
+            else:
+                print("INTERACTION COMPLETED SUCCESSFULLY")
 
             input("Press Enter to close EngageBot...")
 
