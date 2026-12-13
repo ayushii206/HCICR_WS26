@@ -1,0 +1,182 @@
+
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+    - good morning
+    - good evening
+    - hello there
+    - I need some information
+    - hi, can you help me?
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - thank you, bye
+    - see you later
+    - have a nice day
+    - that's all, thanks
+    - bye bye
+
+- intent: ask_requirements
+  examples: |
+    - What are the admission requirements for MAS?
+    - Am I eligible for the master's programme?
+    - What qualifications do I need?
+    - What GPA is required for admission?
+    - Can I apply with a bachelor's degree in computer science?
+    - What are the academic requirements?
+    - Who can apply for Autonomous Systems?
+    - What degree do I need to get admitted?
+    - Tell me about the eligibility criteria
+    - My bachelor's is in electrical engineering. Am I eligible?
+    - I completed my degree in robotics. Can I apply?
+    - Can someone from a non-computer science background apply?
+    - I don't have a computer science degree. Can I get admission?
+    - Is my engineering degree suitable for this programme?
+    - Can I join MAS with a bachelor's in mathematics?
+    - Does my previous degree qualify me for admission?
+    - I have a bachelor's in mechatronics. Am I eligible?
+    - I studied electronics. Will my application be accepted?
+    - How can I find out if my degree meets the eligibility criteria?
+
+
+- intent: ask_application
+  examples: |
+    - How do I apply for MAS?
+    - What is the application process?
+    - Where can I submit my application?
+    - How can I apply to H-BRS?
+    - Is the application online?
+    - Can international students apply?
+    - Explain the admission procedure
+    - How do I start my application?
+
+- intent: ask_deadline
+  examples: |
+    - When is the application deadline?
+    - What is the last date to apply?
+    - When do applications close?
+    - What is the deadline for the winter semester?
+    - What is the deadline for the summer semester?
+    - Can I still apply this semester?
+    - When should I submit my application?
+
+- intent: ask_english
+  examples: |
+    - Do I need IELTS?
+    - What are the English language requirements?
+    - Is TOEFL accepted?
+    - Do I need to speak German?
+    - Is the programme taught in English?
+    - What English level is required?
+    - Can I apply without IELTS?
+    - Do I need a language certificate?
+
+- intent: ask_documents
+  examples: |
+    - What documents are required?
+    - Which documents should I upload?
+    - Do I need a CV?
+    - Is a motivation letter required?
+    - Do I need to submit my transcripts?
+    - What paperwork is needed for admission?
+    - Can you give me an application document checklist?
+    - What certificates do I need?
+
+- intent: ask_fees
+  examples: |
+    - How much does MAS cost?
+    - What are the tuition fees?
+    - Is the programme free?
+    - Do international students pay tuition?
+    - What is the semester contribution?
+    - How expensive is studying at H-BRS?
+    - Do I have to pay university fees?
+
+- intent: ask_program
+  examples: |
+    - Tell me about the MAS programme
+    - What is MSc Autonomous Systems?
+    - How long is the programme?
+    - What subjects will I study?
+    - Is MAS a full-time programme?
+    - Tell me about this master's degree
+    - What is the duration of the course?
+
+- intent: bot_challenge
+  examples: |
+    - Are you a bot?
+    - Are you a human?
+    - Who are you?
+    - Am I talking to a chatbot?
+    - Are you an AI assistant?
+
+- intent: out_of_scope
+  examples: |
+    - Can you book me a flight to Japan?
+    - Book a flight for me
+    - What is the weather today?
+    - Can you order pizza?
+    - Tell me a joke
+    - Who won the football match?
+    - Play some music
+    - Can you book a hotel?
+    - What is the capital of France?
+    - Help me buy a train ticket
+    - What is the stock market doing?
+    - Can you recommend a restaurant?
+    - Set an alarm for tomorrow
+    - What is the latest movie?
+    - Can you translate this sentence?
+
+- intent: ask_checklist
+  examples: |
+    - Can you give me an application checklist?
+    - Show me the MAS application checklist
+    - I need a checklist for my application
+    - What should I prepare before applying?
+    - Help me prepare my application documents
+    - Give me a list of documents to prepare
+    - Can you generate an admission checklist?
+    - I want an application checklist
+    - What do I need to prepare for MAS admission?
+    - Please create a checklist for me
+    - Can you help me organize my application?
+    - Show me the required application paperwork
+
+- intent: ask_non_cs_eligibility
+  examples: |
+    - I studied mechanical engineering. Can I get into this master's?
+    - Can mechanical engineering graduates apply for MAS?
+    - My bachelor's degree is in electrical engineering. Am I eligible?
+    - Can I apply with a mechatronics degree?
+    - I don't have a computer science degree. Can I apply?
+    - Can students from other engineering fields join MAS?
+    - Is a robotics bachelor's degree accepted?
+    - I studied electronics. Do I qualify for admission?
+    - Can someone with a mathematics degree apply?
+    - My degree is not in computer science. What should I do?
+    - Are non-CS graduates eligible for Autonomous Systems?
+    - I have an engineering background but limited programming experience.
+    - Can I join MAS with a mechanical engineering background?
+    - Do applicants from other disciplines need computer science credits?
+    - How many computer science credits do non-CS applicants need?
+
+- intent: thank_you
+  examples: |
+    - thank you
+    - thanks
+    - thank you so much
+    - thanks a lot
+    - that was helpful
+    - I appreciate your help
+    - great, thank you
+    - thank you for the information
+    - that answers my question
+    - thanks for explaining

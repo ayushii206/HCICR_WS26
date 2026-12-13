@@ -1,0 +1,35 @@
+
+version: "3.1"
+
+stories:
+
+- story: Student asks about MAS admission
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: ask_requirements
+  - action: utter_ask_requirements
+  - intent: ask_documents
+  - action: utter_ask_documents
+  - intent: goodbye
+  - action: utter_goodbye
+
+- story: International student application
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: ask_application
+  - action: utter_ask_application
+  - intent: ask_deadline
+  - action: utter_ask_deadline
+  - intent: goodbye
+  - action: utter_goodbye
+
+- story: Student asks about programme details
+  steps:
+  - intent: ask_program
+  - action: utter_ask_program
+  - intent: ask_fees
+  - action: utter_ask_fees
+  - intent: ask_english
+  - action: utter_ask_english

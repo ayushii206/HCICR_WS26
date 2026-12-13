@@ -1,0 +1,208 @@
+
+version: "3.1"
+
+# Intents recognised by the MAS Admission Assistant.
+intents:
+  - greet
+  - goodbye
+  - ask_requirements
+  - ask_application
+  - ask_deadline
+  - ask_english
+  - ask_documents
+  - ask_fees
+  - ask_program
+  - bot_challenge
+  - out_of_scope
+  - ask_checklist
+  - ask_non_cs_eligibility
+  - thank_you
+
+# Responses provided to prospective MAS students.
+responses:
+
+  utter_greet:
+    - text: |
+        Hello! Welcome to the MAS Admission Assistant at Hochschule Bonn-Rhein-Sieg!
+
+        I can help you with admission requirements, applications, deadlines, English language requirements, documents, fees and programme information.
+
+        What would you like to know?
+
+  utter_goodbye:
+    - text: |
+        Goodbye! I wish you success with your MAS application.
+
+        For official information, visit:
+        https://www.h-brs.de/en/inf/admission-application-master-autonomous-systems
+
+  utter_ask_requirements:
+    - text: |
+        To apply for the MSc Autonomous Systems programme at H-BRS, you need:
+
+        1. A relevant bachelor's degree or equivalent qualification.
+        2. Sufficient computer science knowledge. Applicants from certain other disciplines need at least 90 ECTS in computer science.
+        3. English language proficiency at B2+ level.
+        4. A CV and a motivation letter.
+
+        The published admission requirements specify a minimum
+        German-equivalent bachelor's grade of 2.5. Please check the official H-BRS admission page for the requirements applicable to your intended semester.
+        Admission is competitive, and meeting the requirements does not guarantee acceptance.
+
+        Official information:
+        https://www.h-brs.de/en/inf/admission-application-master-autonomous-systems
+
+  utter_ask_application:
+    - text: |
+        Applications for MAS are submitted online.
+
+        Depending on your educational background, visa status and intended semester, you may need to apply through uni-assist or the H-BRS Apollo application portal.
+
+        Prepare your academic documents, CV, motivation letter and language certificate before applying.
+
+        Check which application route applies to you:
+        https://www.h-brs.de/en/inf/admission-application-master-autonomous-systems
+
+  utter_ask_deadline:
+    - text: |
+        MAS accepts applications for both summer and winter semesters.
+
+        Deadlines depend on the semester, the country where you obtained your bachelor's degree, and your visa status.
+
+        For example, the summer semester 2027 Apollo application period for eligible applicants is 15 May to 15 December 2026.
+
+        Other applicants may have earlier deadlines.
+
+        Please verify the applicable deadline here:
+        https://www.h-brs.de/en/inf/admission-application-master-autonomous-systems
+
+  utter_ask_english:
+    - text: |
+        The MAS programme is taught entirely in English.
+
+        Applicants generally need proof of English proficiency at B2+ level. IELTS Academic with an overall band of 6.5 is one recognised option.
+
+        Other recognised certificates may also be accepted. Exemptions are limited to specified educational qualifications from certain English-speaking countries.
+
+        German language certification is not required.
+
+        Check the official certificate requirements:
+        https://www.h-brs.de/en/inf/admission-application-master-autonomous-systems
+
+  utter_ask_documents:
+    - text: |
+        The main application documents include:
+
+        1. Bachelor's degree certificate and academic transcripts.
+        2. Grading system information, where applicable.
+        3. Current CV.
+        4. Motivation letter, maximum 2 pages.
+        5. Proof of English proficiency.
+        6. APS certificate for degrees from India, China or Vietnam, where applicable.
+        7. HEC attestation for degrees from Pakistan, where applicable.
+
+        Additional documents or translations may be required depending on your qualifications.
+
+        Official checklist:
+        https://www.h-brs.de/en/inf/admission-application-master-autonomous-systems
+
+  utter_ask_fees:
+    - text: |
+        H-BRS does not charge tuition fees for the MAS programme.
+
+        Students must pay the applicable semester contribution, which can change over time.
+
+        You should also budget for accommodation, health insurance, food and other living expenses.
+
+        Check the current fees on the official H-BRS website:
+        https://www.h-brs.de/en/inf/study/master/autonomous-systems
+
+  utter_ask_program:
+    - text: |
+        The MSc Autonomous Systems at Hochschule Bonn-Rhein-Sieg is a full-time, English-taught master's programme.
+
+        Duration: 4 semesters.
+        Campus: Sankt Augustin, Germany.
+        Intake: Summer and winter semesters.
+
+        The programme focuses on robotics, autonomous systems, artificial intelligence and practical research.
+
+        Programme website:
+        https://www.h-brs.de/en/inf/study/master/autonomous-systems
+
+  utter_bot_challenge:
+    - text: |
+        I am a Rasa-based virtual assistant designed to answer questions about admission to the MSc Autonomous Systems programme at H-BRS.
+
+        I provide general guidance, but official admission decisions are made by the university.
+
+
+
+  utter_default:
+    - text: |
+        Sorry, I couldn't help with that question.
+
+        I'm the MAS Admission Assistant, and I can answer
+        questions about admission requirements, applications,
+        deadlines, documents, English requirements and fees.
+
+        Could you rephrase your question or ask about one
+        of these topics?
+
+  utter_thanks:
+    - text: |
+        You're welcome! I'm happy to help.
+
+        Do you have any other questions about MAS admission?
+
+  utter_non_cs_eligibility:
+    - text: |
+        Yes, applicants from engineering and other related
+        disciplines may be eligible for the MSc Autonomous
+        Systems programme.
+
+        However, eligibility depends on your academic
+        background, not just your degree title.
+
+        If your bachelor's degree is not in computer science,
+        H-BRS may require you to demonstrate sufficient
+        computer science knowledge, including at least
+        90 ECTS in computer science for certain degree
+        backgrounds.
+
+        Relevant coursework may include programming,
+        algorithms, mathematics and other computing subjects.
+
+        Please review your academic transcript against
+        the official requirements. The university makes
+        the final eligibility decision.
+
+        More information:
+        https://www.h-brs.de/en/inf/admission-application-master-autonomous-systems
+
+
+  utter_ask_application_checklist_form_degree_country:
+    - text: "Sure! I can prepare an application checklist based on your educational background. In which country did you complete your bachelor's degree? For example: India, Germany, Pakistan or China."
+
+slots:
+  degree_country:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_text
+        conditions:
+          - active_loop: application_checklist_form
+            requested_slot: degree_country
+
+forms:
+  application_checklist_form:
+    required_slots:
+      - degree_country
+
+actions:
+  - action_application_checklist
+
+# Keep the current conversation active.
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

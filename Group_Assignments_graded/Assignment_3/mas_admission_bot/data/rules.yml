@@ -1,0 +1,88 @@
+
+version: "3.1"
+
+rules:
+
+- rule: Respond to greetings
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+- rule: Respond to goodbye
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- rule: Answer admission requirements
+  steps:
+  - intent: ask_requirements
+  - action: utter_ask_requirements
+
+- rule: Answer application process
+  steps:
+  - intent: ask_application
+  - action: utter_ask_application
+
+- rule: Answer application deadlines
+  steps:
+  - intent: ask_deadline
+  - action: utter_ask_deadline
+
+- rule: Answer English language requirements
+  steps:
+  - intent: ask_english
+  - action: utter_ask_english
+
+- rule: Answer required documents
+  steps:
+  - intent: ask_documents
+  - action: utter_ask_documents
+
+- rule: Answer tuition fees
+  steps:
+  - intent: ask_fees
+  - action: utter_ask_fees
+
+- rule: Answer programme information
+  steps:
+  - intent: ask_program
+  - action: utter_ask_program
+
+- rule: Respond to bot identity questions
+  steps:
+  - intent: bot_challenge
+  - action: utter_bot_challenge
+
+- rule: Handle unrecognized questions
+  steps:
+  - intent: nlu_fallback
+  - action: utter_default
+
+- rule: Handle out of scope questions
+  steps:
+  - intent: out_of_scope
+  - action: utter_default
+
+- rule: Start application checklist form
+  steps:
+  - intent: ask_checklist
+  - action: application_checklist_form
+  - active_loop: application_checklist_form
+
+- rule: Submit application checklist form
+  condition:
+  - active_loop: application_checklist_form
+  steps:
+  - action: application_checklist_form
+  - active_loop: null
+  - action: action_application_checklist
+
+- rule: Answer non-CS eligibility questions
+  steps:
+  - intent: ask_non_cs_eligibility
+  - action: utter_non_cs_eligibility
+
+- rule: Respond to thanks
+  steps:
+  - intent: thank_you
+  - action: utter_thanks
