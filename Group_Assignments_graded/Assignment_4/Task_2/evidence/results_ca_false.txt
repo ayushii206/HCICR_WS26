@@ -1,0 +1,6 @@
+Credit assignment: False
+Reached goal: True
+Furthest position: 0.53 (goal 0.50)
+Steps per episode: [182, 132]
+Rewards / punishments: 191 / 22
+Average score over 30 test runs: -130.9
