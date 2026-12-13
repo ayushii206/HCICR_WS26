@@ -1,0 +1,130 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Architecture" id="mas-architecture">
+    <mxGraphModel dx="2009" dy="940" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=27;spacing=8;" value="&lt;b&gt;MAS Admission Assistant: Software Architecture&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="1440" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="red" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff5f5;strokeColor=#b85450;fontFamily=Arial;fontSize=16;spacing=8;" value="" vertex="1">
+          <mxGeometry height="690" width="340" x="30" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="redh" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b85450;strokeColor=#b85450;fontFamily=Arial;fontSize=19;spacing=8;fontColor=#ffffff;" value="&lt;b&gt;Input Processing (Rasa NLU)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="340" x="30" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="green" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5fbf1;strokeColor=#82b366;fontFamily=Arial;fontSize=16;spacing=8;" value="" vertex="1">
+          <mxGeometry height="690" width="650" x="400" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="greenh" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#548235;strokeColor=#82b366;fontFamily=Arial;fontSize=19;spacing=8;fontColor=#ffffff;" value="&lt;b&gt;Response Mapping (Rasa Core)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="650" x="400" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="blue" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f7fc;strokeColor=#6c8ebf;fontFamily=Arial;fontSize=16;spacing=8;" value="" vertex="1">
+          <mxGeometry height="690" width="390" x="1080" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="blueh" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#6c8ebf;fontFamily=Arial;fontSize=19;spacing=8;fontColor=#ffffff;" value="&lt;b&gt;Output Generation&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="390" x="1080" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="receive" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Arial;fontSize=16;spacing=8;" value="&lt;b&gt;Receive&lt;/b&gt;&lt;br&gt;User text input" vertex="1">
+          <mxGeometry height="100" width="280" x="60" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="recognize" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Arial;fontSize=16;spacing=8;" value="&lt;b&gt;Recognize&lt;/b&gt;&lt;br&gt;WhitespaceTokenizer&lt;br&gt;Regex / lexical / count vector features" vertex="1">
+          <mxGeometry height="125" width="280" x="60" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="interpret" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Arial;fontSize=16;spacing=8;" value="&lt;b&gt;Interpret&lt;/b&gt;&lt;br&gt;DIETClassifier: intent recognition&lt;br&gt;FallbackClassifier" vertex="1">
+          <mxGeometry height="125" width="280" x="60" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="core" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Arial;fontSize=16;spacing=8;" value="&lt;b&gt;Dialogue manager&lt;/b&gt;&lt;br&gt;Rasa Core: predict next action" vertex="1">
+          <mxGeometry height="80" width="570" x="440" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="reactive" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Arial;fontSize=15;spacing=8;" value="&lt;b&gt;Reactive&lt;/b&gt;&lt;br&gt;RulePolicy&lt;br&gt;Fixed intent - action rules&lt;br&gt;(rules.yml)" vertex="1">
+          <mxGeometry height="120" width="180" x="430" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Arial;fontSize=14;spacing=8;" value="&lt;b&gt;Associative&lt;/b&gt;&lt;br&gt;MemoizationPolicy, TEDPolicy&lt;br&gt;UnexpecTEDIntentPolicy&lt;br&gt;(stories.yml)" vertex="1">
+          <mxGeometry height="120" width="205" x="625" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="delib" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#888888;fontFamily=Arial;fontSize=15;spacing=8;dashed=1;" value="&lt;b&gt;Deliberative&lt;/b&gt;&lt;br&gt;Explicit planning&lt;br&gt;Not implemented" vertex="1">
+          <mxGeometry height="120" width="175" x="845" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="tracker" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Arial;fontSize=16;spacing=8;" value="&lt;b&gt;Conversation tracker&lt;/b&gt;&lt;br&gt;Dialogue history and slots&lt;br&gt;degree_country" vertex="1">
+          <mxGeometry height="100" width="265" x="440" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="form" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Arial;fontSize=15;spacing=8;" value="&lt;b&gt;application_checklist_form&lt;/b&gt;&lt;br&gt;Request and collect degree_country" vertex="1">
+          <mxGeometry height="100" width="280" x="740" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="compose" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Arial;fontSize=16;spacing=8;" value="&lt;b&gt;Compose&lt;/b&gt;&lt;br&gt;Predefined responses (domain.yml)&lt;br&gt;OR country specific checklist&lt;br&gt;(actions.py / Rasa SDK action server)" vertex="1">
+          <mxGeometry height="160" width="330" x="1110" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="create" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Arial;fontSize=16;spacing=8;" value="&lt;b&gt;Create&lt;/b&gt;&lt;br&gt;Final text message&lt;br&gt;Admission guidance or checklist" vertex="1">
+          <mxGeometry height="120" width="330" x="1110" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="act" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Arial;fontSize=16;spacing=8;" value="&lt;b&gt;Act&lt;/b&gt;&lt;br&gt;Display text response to user" vertex="1">
+          <mxGeometry height="100" width="330" x="1110" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="next" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#888888;fontFamily=Arial;fontSize=15;spacing=8;" value="Next turn: user provides another text message" vertex="1">
+          <mxGeometry height="45" width="580" x="440" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;fontFamily=Arial;fontSize=14;spacing=8;fontStyle=2;" value="Adapted from Kopp &amp;amp; Hassan (2022), Lecture 07, Slide 4. Text-based Rasa implementation." vertex="1">
+          <mxGeometry height="40" width="1440" x="30" y="885" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="receive" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=12;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="recognize" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="recognize" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=12;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="interpret" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="interpret" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=12;" target="core" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="core" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=12;" target="compose" value="Selected action">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="compose" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=12;" target="create" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="create" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=12;" target="act" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="core" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=12;exitX=0.14;exitY=1;entryX=0.5;entryY=0;endArrow=none;" target="reactive" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="core" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=12;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=none;" target="assoc" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="tracker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=12;startArrow=block;startFill=1;exitX=0;exitY=0.5;entryX=0;entryY=0.8;" target="core" value="State / events">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="415" y="680" />
+              <mxPoint x="415" y="304" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="tracker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=12;startArrow=block;startFill=1;" target="form" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="core" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=12;dashed=1;exitX=1;exitY=0.75;entryX=1;entryY=0.5;" target="form" value="Form activation">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1035" y="300" />
+              <mxPoint x="1035" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="act" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=12;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="next" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1275" y="842" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="next" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#444444;fontSize=12;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" target="receive" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="842" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
